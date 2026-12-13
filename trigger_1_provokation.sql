@@ -1,0 +1,1 @@
+INSERT INTO car_reviews (car_id, rating, comment) VALUES (999, 5, 'Test');

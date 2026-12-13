@@ -1,0 +1,359 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+    "name": "Sixt Rentals - Lab 4 & Lab 5",
+    "description": "Колекція запитів для тестування БД sixt_rentals (Лабораторні роботи №4 та №5)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lab 4 - CRUD & Relations",
+      "item": [
+        {
+          "name": "1. GET All Locations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+
+              
+              "raw": "http://localhost:3000/api/locations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "locations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. POST Create Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Lviv\",\n  \"address\": \"вул. Степана Бандери, 12\",\n  \"zip_code\": \"79013\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/locations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "locations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. PUT Update Location",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Lviv\",\n  \"address\": \"вул. Городоцька, 100\",\n  \"zip_code\": \"79018\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/locations/11",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "locations",
+                "11"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. DELETE Location (or Trigger 1 Test)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/locations/11",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "locations",
+                "11"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. GET Cars by Location (1:M)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/locations/1/cars",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "locations",
+                "1",
+                "cars"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. GET Rented Cars by User (M:M)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/1/cars",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "1",
+                "cars"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab 5 - Stored Procedures & Triggers",
+      "item": [
+        {
+          "name": "1. Procedure: Add Car Brand",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brandName\": \"Porsche\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/lab5/brands",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "lab5",
+                "brands"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Procedure: Add Car Model by Names (M:M)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brandName\": \"Porsche\",\n  \"className\": \"Luxury\",\n  \"modelName\": \"Panamera\",\n  \"year\": 2025\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/lab5/models",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "lab5",
+                "models"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Procedure: Generate 10 Noname Brands",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/lab5/brands/generate",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "lab5",
+                "brands",
+                "generate"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Function: Get Max Daily Rate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/lab5/max-rate",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "lab5",
+                "max-rate"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Cursor: Split Cars Randomly",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/lab5/split-cars",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "lab5",
+                "split-cars"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Trigger 1: Prevent Location Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/db/locations/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "db",
+                "locations",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Trigger 2: Update Rate (Audit Log)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"base_daily_rate\": 35.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/db/car_classes/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "db",
+                "car_classes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. Trigger 3: Invalid City Check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"London\",\n  \"address\": \"Baker St 221B\",\n  \"zip_code\": \"NW1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/db/locations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "db",
+                "locations"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
